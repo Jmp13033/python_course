@@ -20,11 +20,40 @@ The HTML contains this line inside its head:
 
 This tells the browser where to find the CSS file. No Python, packages or server are required. Save the CSS file (Ctrl+S on Windows, Cmd+S on Mac), then refresh the browser after every change.
 
-Optional: from the repository root run:
-```bash
-python -m http.server 8000
+### Option A — Open the HTML directly (simplest)
+
+From the `practice/exercises/css` folder in Windows PowerShell:
+
+```powershell
+Start-Process .\index.html
 ```
-Then visit http://localhost:8000/practice/exercises/css/ and stop the server with Ctrl+C when finished.
+
+### Option B — Run a local development server
+
+From the repository root, first enter the CSS lesson folder:
+
+```bash
+cd practice/exercises/css
+```
+
+If you are already in that folder, skip the `cd` command. Then run:
+
+```bash
+python -m http.server 5500 --bind 127.0.0.1
+```
+
+Keep the terminal running and open these URLs in your browser:
+
+| Page | URL |
+| --- | --- |
+| Student activity | http://127.0.0.1:5500/ |
+| Completed solution | http://127.0.0.1:5500/solution/ |
+| Homework | http://127.0.0.1:5500/homework/ |
+| Homework solution | http://127.0.0.1:5500/homework/solution/ |
+
+The server serves the current folder, so do not append `practice/exercises/css/` to these URLs. Save `styles.css` and refresh the browser after every change. Stop the server with Ctrl+C when finished.
+
+If port 5500 is unavailable, try 5501 and use the same port in the browser. If you get a 404, check that the terminal is in the CSS folder and that `index.html` exists. You can also explicitly set the server directory from the repository root with `python -m http.server 5500 --bind 127.0.0.1 --directory practice/exercises/css`.
 
 ## 3. CSS syntax
 
